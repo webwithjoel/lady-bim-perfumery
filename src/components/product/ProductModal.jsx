@@ -184,23 +184,25 @@ export default function ProductModal({ product, onClose, onAdd }) {
             <strong className="text-xl text-ink">{formatNaira(total)}</strong>
             <button
               type="button"
-              onClick={() => onAdd({
-                product,
-                variant,
-                quantity,
-                selection: { messageCard, premiumBag },
-                customisation: {
-                  summary: product.id === 'custom-watch' ? `${dialColour}${dialName ? ` · ${dialName}` : ''}` : product.id === 'wallet-set' ? `${walletColour}${engraving ? ` · ${engraving}` : ''}` : `${giftFor}${occasion ? ` · ${occasion}` : ''} · ${scentFamily}`,
-                  details: [
-                    product.id === 'custom-watch' && `Dial: ${dialColour}${dialName ? `; text: ${dialName}` : ''}`,
-                    product.id === 'wallet-set' && `Wallet: ${walletColour}${engraving ? `; engraving: ${engraving}` : ''}`,
-                    isBox && `For: ${giftFor}; occasion: ${occasion || 'Not specified'}; scent family: ${scentFamily}`,
-                    messageCard && `Message card: ${cardMessage || 'Message to be provided'}`,
-                    premiumBag && 'Premium LadyBim gift bag',
-                    note && `Note: ${note}`,
-                  ].filter(Boolean).join('\n'),
-                },
-              })}
+              onClick={() => onAdd(product.type === 'wholesale'
+                ? { product, quantity: 1, packIndex, packCount }
+                : {
+                    product,
+                    variant,
+                    quantity,
+                    selection: { messageCard, premiumBag },
+                    customisation: {
+                      summary: product.id === 'custom-watch' ? `${dialColour}${dialName ? ` · ${dialName}` : ''}` : product.id === 'wallet-set' ? `${walletColour}${engraving ? ` · ${engraving}` : ''}` : `${giftFor}${occasion ? ` · ${occasion}` : ''} · ${scentFamily}`,
+                      details: [
+                        product.id === 'custom-watch' && `Dial: ${dialColour}${dialName ? `; text: ${dialName}` : ''}`,
+                        product.id === 'wallet-set' && `Wallet: ${walletColour}${engraving ? `; engraving: ${engraving}` : ''}`,
+                        isBox && `For: ${giftFor}; occasion: ${occasion || 'Not specified'}; scent family: ${scentFamily}`,
+                        messageCard && `Message card: ${cardMessage || 'Message to be provided'}`,
+                        premiumBag && 'Premium LadyBim gift bag',
+                        note && `Note: ${note}`,
+                      ].filter(Boolean).join('\n'),
+                    },
+                  })}
               className="min-h-12 rounded-full bg-brand px-6 text-sm font-semibold text-white"
             >
               Add to Cart

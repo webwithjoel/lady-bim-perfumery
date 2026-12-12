@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { readStorage, writeStorage, removeStorage } from '../utils/storage'
 import { cartSubtotal, deliveryFee, lineTotal, orderTotal } from '../utils/pricing'

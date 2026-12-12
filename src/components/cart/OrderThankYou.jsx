@@ -1,16 +1,13 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 
 export default function OrderThankYou({ url, onRedirect }) {
-  const onRedirectRef = useRef(onRedirect)
-  onRedirectRef.current = onRedirect
-
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      onRedirectRef.current()
+      onRedirect()
       window.location.href = url
     }, 2500)
     return () => window.clearTimeout(timer)
-  }, [url])
+  }, [url, onRedirect])
 
   return (
     <div className="flex min-h-[420px] flex-col items-center justify-center px-6 text-center">

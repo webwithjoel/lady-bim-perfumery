@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-export default function ThankYou({ name, url, onClose }) {
+export default function ThankYou({ name, url }) {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       window.location.href = url
