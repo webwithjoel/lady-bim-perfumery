@@ -5,7 +5,7 @@ import WholesalePacks from './WholesalePacks'
 import { addOnTotal, unitPrice, packTotal } from '../../utils/pricing'
 import { formatNaira } from '../../utils/format'
 
-export default function ProductModal({ product, onClose }) {
+export default function ProductModal({ product, onClose, onAdd }) {
   const dialogRef = useRef(null)
   const [variant, setVariant] = useState(product?.variants?.[0] || null)
   const [quantity, setQuantity] = useState(1)
@@ -182,7 +182,29 @@ export default function ProductModal({ product, onClose }) {
 
           <div className="mt-6 flex items-center justify-between border-t border-brand/10 pt-5">
             <strong className="text-xl text-ink">{formatNaira(total)}</strong>
-            <button type="button" className="min-h-12 rounded-full bg-brand px-6 text-sm font-semibold text-white">Customize</button>
+            <button
+              type="button"
+              onClick={() => onAdd({
+                product,
+                variant,
+                quantity,
+                selection: { messageCard, premiumBag },
+                customisation: {
+                  summary: product.id === 'custom-watch' ? `${dialColour}${dialName ? ` · ${dialName}` : ''}` : product.id === 'wallet-set' ? `${walletColour}${engraving ? ` · ${engraving}` : ''}` : `${giftFor}${occasion ? ` · ${occasion}` : ''} · ${scentFamily}`,
+                  details: [
+                    product.id === 'custom-watch' && `Dial: ${dialColour}${dialName ? `; text: ${dialName}` : ''}`,
+                    product.id === 'wallet-set' && `Wallet: ${walletColour}${engraving ? `; engraving: ${engraving}` : ''}`,
+                    isBox && `For: ${giftFor}; occasion: ${occasion || 'Not specified'}; scent family: ${scentFamily}`,
+                    messageCard && `Message card: ${cardMessage || 'Message to be provided'}`,
+                    premiumBag && 'Premium LadyBim gift bag',
+                    note && `Note: ${note}`,
+                  ].filter(Boolean).join('\n'),
+                },
+              })}
+              className="min-h-12 rounded-full bg-brand px-6 text-sm font-semibold text-white"
+            >
+              Add to Cart
+            </button>
           </div>
         </div>
       </div>

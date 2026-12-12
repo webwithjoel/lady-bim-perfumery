@@ -3,14 +3,30 @@ import { Minus, Plus } from 'lucide-react'
 import { formatNaira } from '../../utils/format'
 import VariantChips from './VariantChips'
 import WholesalePacks from './WholesalePacks'
+import { useCart } from '../../context/CartContext'
 
 export default function ProductCard({ product, onCustomize }) {
+  const { addLine } = useCart()
   const [variant, setVariant] = useState(product.variants?.[0] || null)
   const [packIndex, setPackIndex] = useState(0)
   const [packCount, setPackCount] = useState(1)
   const isWholesale = product.type === 'wholesale'
   const isCustom = product.type === 'custom'
   const price = isWholesale ? product.packs[packIndex].price * packCount : product.price
+
+  function addToCart() {
+    if (isCustom) {
+      onCustomize?.(product)
+      return
+    }
+    addLine({
+      product,
+      variant: isWholesale ? null : variant,
+      quantity: 1,
+      packIndex: isWholesale ? packIndex : undefined,
+      packCount: isWholesale ? packCount : undefined,
+    })
+  }
 
   return (
     <article className="min-w-[168px] overflow-hidden rounded-2xl border border-brand/10 bg-white shadow-[0_8px_24px_rgba(58,18,48,0.07)]">
@@ -41,7 +57,7 @@ export default function ProductCard({ product, onCustomize }) {
         )}
         <div className="mt-4 flex items-end justify-between gap-2">
           <strong className="text-base text-ink">{formatNaira(price)}</strong>
-          <button type="button" onClick={() => onCustomize?.(product)} className="min-h-11 rounded-full bg-brand px-3 text-xs font-semibold text-white">
+          <button type="button" onClick={addToCart} className="min-h-11 rounded-full bg-brand px-3 text-xs font-semibold text-white">
             {isCustom ? 'Customize' : 'Add to Cart'}
           </button>
         </div>
