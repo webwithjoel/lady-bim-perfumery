@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #C23976;
+  --color-brand-dark: #8F1F55;
+  --color-plum: #3A1230;
+  --color-blush: #FBE3EC;
+  --color-cream: #FFF7F1;
+  --color-gold: #C9A24A;
+  --color-ink: #2A1A26;
+  --font-sans: "Poppins", sans-serif;
+  --font-display: "Playfair Display", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: #FFF7F1;
+  color: #2A1A26;
+  font-family: "Poppins", sans-serif;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+*:focus-visible {
+  outline: 3px solid #C9A24A;
+  outline-offset: 3px;
+}
